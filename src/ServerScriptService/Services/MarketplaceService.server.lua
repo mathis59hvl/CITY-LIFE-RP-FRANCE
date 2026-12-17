@@ -21,6 +21,8 @@ local getAds = getRemote("RemoteFunction", "GetAds")
 local removeAd = getRemote("RemoteFunction", "RemoveAd")
 local categories = { Voiture = true, Logement = true, Objet = true }
 local cooldown = {}
+local readCooldown = {}
+local removeCooldown = {}
 
 local function readAds()
     local ok, data = pcall(function() return store:GetAsync("ads") end)
@@ -47,7 +49,12 @@ local function mutateAds(callback)
     return ok, result
 end
 
-getAds.OnServerInvoke = function()
+getAds.OnServerInvoke = function(player)
+    local now = os.clock()
+    if readCooldown[player.UserId] and now - readCooldown[player.UserId] < 1.5 then
+        return {}
+    end
+    readCooldown[player.UserId] = now
     local ads = readAds()
     if not ads then return {} end
     local safe = {}
@@ -93,6 +100,11 @@ createAd.OnServerInvoke = function(player, category, title, description, price)
 end
 
 removeAd.OnServerInvoke = function(player, id)
+    local now = os.clock()
+    if removeCooldown[player.UserId] and now - removeCooldown[player.UserId] < 2 then
+        return false, "Patiente avant de retirer une autre annonce."
+    end
+    removeCooldown[player.UserId] = now
     if type(id) ~= "string" then return false, "Annonce invalide." end
     local removed = false
     local ok = mutateAds(function(ads)
@@ -111,4 +123,6 @@ end
 
 Players.PlayerRemoving:Connect(function(player)
     cooldown[player.UserId] = nil
+    readCooldown[player.UserId] = nil
+    removeCooldown[player.UserId] = nil
 end)
