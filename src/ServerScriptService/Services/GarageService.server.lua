@@ -78,6 +78,7 @@ local function createVehicle(player, vehicleName, info, isOwnedSpawn)
         }
     end
 
+    local driveHinges = {}
     for _, offset in ipairs(wheelPositions) do
         local wheel = Instance.new("Part")
         wheel.Name = "Roue"
@@ -88,9 +89,24 @@ local function createVehicle(player, vehicleName, info, isOwnedSpawn)
         wheel.Material = Enum.Material.Rubber
         wheel.Anchored = false
         wheel.Parent = model
-        local weld = Instance.new("WeldConstraint")
-        weld.Part0, weld.Part1 = body, wheel
-        weld.Parent = body
+        local chassisAttachment = Instance.new("Attachment")
+        chassisAttachment.Name = "AxeRoue"
+        chassisAttachment.Position = offset
+        chassisAttachment.Axis = Vector3.new(1, 0, 0)
+        chassisAttachment.Parent = body
+        local wheelAttachment = Instance.new("Attachment")
+        wheelAttachment.Name = "AxeRoue"
+        wheelAttachment.Axis = Vector3.new(0, 1, 0)
+        wheelAttachment.Parent = wheel
+        local hinge = Instance.new("HingeConstraint")
+        hinge.Name = "MoteurRoue"
+        hinge.Attachment0 = chassisAttachment
+        hinge.Attachment1 = wheelAttachment
+        hinge.ActuatorType = Enum.ActuatorType.Motor
+        hinge.MotorMaxTorque = vehicleName == "Camion" and 42000 or 26000
+        hinge.AngularVelocity = 0
+        hinge.Parent = model
+        table.insert(driveHinges, hinge)
     end
 
     if vehicleName == "Camion" then
@@ -107,7 +123,21 @@ local function createVehicle(player, vehicleName, info, isOwnedSpawn)
     end
 
     model.Parent = folder
+    pcall(function() body:SetNetworkOwner(player) end)
     seat:Sit(character:FindFirstChildOfClass("Humanoid"))
+    task.spawn(function()
+        while model.Parent and seat.Parent do
+            local throttle = seat.Occupant and seat.ThrottleFloat or 0
+            local target = throttle * (vehicleName == "Moto" and 24 or (vehicleName == "Camion" and 15 or 19))
+            for _, hinge in ipairs(driveHinges) do
+                if hinge.Parent then
+                    hinge.AngularVelocity = target
+                    hinge.MotorMaxTorque = math.abs(throttle) > 0.05 and 32000 or 9000
+                end
+            end
+            task.wait(0.08)
+        end
+    end)
     tell(player, vehicleName .. (isOwnedSpawn and " personnel sorti du garage." or " acheté et sorti du garage. Coût : " .. info.price .. " €."))
 end
 
