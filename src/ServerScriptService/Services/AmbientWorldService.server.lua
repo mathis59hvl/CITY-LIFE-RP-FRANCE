@@ -92,7 +92,8 @@ local function makeTrafficCar(index, color, zLane, direction)
     body.Color = color
     body.Anchored = true
     body.CanCollide = false
-    body.Position = Vector3.new(direction == 1 and -350 or 350, 1.2, zLane)
+    local yaw = direction == 1 and -90 or 90
+    body.CFrame = CFrame.new(direction == 1 and -350 or 350, 1.2, zLane) * CFrame.Angles(0, math.rad(yaw), 0)
     body.Parent = car
     local roof = Instance.new("Part")
     roof.Name = "Toit"
@@ -100,7 +101,7 @@ local function makeTrafficCar(index, color, zLane, direction)
     roof.Color = color:Lerp(Color3.new(1,1,1), 0.25)
     roof.Anchored = true
     roof.CanCollide = false
-    roof.Position = body.Position + Vector3.new(0, 1.2, 0)
+    roof.CFrame = body.CFrame * CFrame.new(0, 1.2, 0)
     roof.Parent = car
     car.PrimaryPart = body
     car.Parent = world
@@ -108,12 +109,12 @@ local function makeTrafficCar(index, color, zLane, direction)
         while car.Parent do
             local startX = direction == 1 and -350 or 350
             local endX = -startX
-            body.Position = Vector3.new(startX, 1.2, zLane)
-            roof.Position = body.Position + Vector3.new(0, 1.2, 0)
+            body.CFrame = CFrame.new(startX, 1.2, zLane) * CFrame.Angles(0, math.rad(yaw), 0)
+            roof.CFrame = body.CFrame * CFrame.new(0, 1.2, 0)
             local duration = 42 + (index % 3) * 8
-            local tween = TweenService:Create(body, TweenInfo.new(duration, Enum.EasingStyle.Linear), {Position = Vector3.new(endX, 1.2, zLane)})
+            local tween = TweenService:Create(body, TweenInfo.new(duration, Enum.EasingStyle.Linear), {CFrame = CFrame.new(endX, 1.2, zLane) * CFrame.Angles(0, math.rad(yaw), 0)})
             tween:Play()
-            local roofTween = TweenService:Create(roof, TweenInfo.new(duration, Enum.EasingStyle.Linear), {Position = Vector3.new(endX, 2.4, zLane)})
+            local roofTween = TweenService:Create(roof, TweenInfo.new(duration, Enum.EasingStyle.Linear), {CFrame = CFrame.new(endX, 2.4, zLane) * CFrame.Angles(0, math.rad(yaw), 0)})
             roofTween:Play()
             tween.Completed:Wait()
             task.wait(1)
