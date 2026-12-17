@@ -21,6 +21,19 @@ end
 
 part("Sol", Vector3.new(700, 2, 700), Vector3.new(0, -1.5, 0), Color3.fromRGB(90, 135, 85), Enum.Material.Grass)
 
+
+-- Point de réapparition neutre sur une zone dégagée de l'avenue.
+local spawn = Instance.new("SpawnLocation")
+spawn.Name = "SpawnVille"
+spawn.Size = Vector3.new(10, 1, 10)
+spawn.Position = Vector3.new(0, 0.5, -60)
+spawn.Anchored = true
+spawn.Neutral = true
+spawn.AllowTeamChangeOnTouch = false
+spawn.Transparency = 1
+spawn.CanCollide = false
+spawn.Parent = map
+
 -- Main crossroad and side streets
 part("Route principale", Vector3.new(700, 1, 42), Vector3.new(0, -0.35, 0), Color3.fromRGB(45, 45, 48), Enum.Material.Asphalt)
 part("Avenue", Vector3.new(42, 1, 700), Vector3.new(0, -0.34, 0), Color3.fromRGB(45, 45, 48), Enum.Material.Asphalt)
