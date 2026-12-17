@@ -12,7 +12,7 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 - Agence immobilière mobile : appartement (2 500 €), maison (6 500 €), villa (15 000 €).
 - Achat de propriété persistant, intérieurs prototypes visitables, clés partageables et révocables.
 - Garage personnel : sortie gratuite des catégories de véhicules déjà possédées ; achats, véhicules de service, police RP et radars. Les roues utilisent désormais des charnières motorisées et le VehicleSeat pour une première conduite physique ; direction, suspension et réglages restent à tester et améliorer.
-- Petite ville de départ générée.
+- Petite ville de départ générée avec point de réapparition neutre sur une zone dégagée.
 - Ambiance dynamique : cycle jour/nuit, alternance soleil/nuages/pluie, feux tricolores cycliques et voitures de trafic décoratives.
 - Trois PNJ piétons avec déplacements simples, dialogues et petites récompenses d'aide (limitées par joueur toutes les 5 minutes et par PNJ).
 - Missions de ville : livraison au garage, document à la mairie et aide au parc. Acceptation au départ, validation à destination et récompense contrôlée côté serveur.
@@ -60,6 +60,8 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - Les roues prototypes utilisent des charnières motorisées et un axe d'essieu horizontal ; le comportement reste expérimental.
 - Les commandes de vente et les coordonnées de missions ont été corrigées.
 - Les notifications mobiles sont protégées si l'interface Roblox n'est pas encore prête.
+- Les requêtes de lecture et de retrait des annonces sont limitées pour réduire l'épuisement des DataStores.
+- Un point de réapparition neutre est créé sur une zone dégagée de la ville.
 - Les interpellations empêchent les arrestations répétées pendant la garde à vue et restaurent la vitesse de déplacement à la fin.
 
 **Limite de vérification :** revue statique des fichiers du dépôt uniquement. Aucun lancement Roblox Studio, test multi-joueur, compilation Rojo ou test réel des DataStores n'a été exécuté dans cet environnement.
