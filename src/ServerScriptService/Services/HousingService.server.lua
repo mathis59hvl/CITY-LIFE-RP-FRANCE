@@ -1,4 +1,4 @@
--- Logements persistants, intérieurs visitables et clés partageables.
+-- Logements persistants, intérieurs visitables et gestion des clés.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
@@ -10,7 +10,7 @@ local catalog = {
     Maison = { price = 6500, position = Vector3.new(185, 2, 0), interior = Vector3.new(100, 250, 0), color = Color3.fromRGB(220, 190, 150) },
     Villa = { price = 15000, position = Vector3.new(230, 2, 0), interior = Vector3.new(200, 250, 0), color = Color3.fromRGB(225, 225, 215) },
 }
-local playerHomes, properties, accessLists = {}, {}, {}
+local playerHomes, properties, accessLists, purchaseLocks, keyActionLocks = {}, {}, {}, {}, {}
 local remotes = ReplicatedStorage:WaitForChild("CityLifeRemotes")
 local function getRemote(name)
     local remote = remotes:FindFirstChild(name) or Instance.new("RemoteEvent")
@@ -20,6 +20,7 @@ local function getRemote(name)
 end
 local buyRemote = getRemote("BuyProperty")
 local keyRemote = getRemote("ShareHouseKey")
+local revokeRemote = getRemote("RevokeHouseKey")
 local notify = remotes:WaitForChild("Notify")
 local folder = workspace:FindFirstChild("PlayerProperties") or Instance.new("Folder")
 folder.Name = "PlayerProperties"
@@ -38,8 +39,8 @@ local function makePart(parent, name, size, position, color, material)
 end
 
 local function hasAccess(propertyId, player)
-    if properties[propertyId] == player.UserId then return true end
-    return accessLists[propertyId] and accessLists[propertyId][player.UserId] == true
+    return properties[propertyId] == player.UserId
+        or (accessLists[propertyId] and accessLists[propertyId][player.UserId] == true)
 end
 
 local function teleportTo(player, position)
@@ -134,7 +135,6 @@ for id, info in pairs(catalog) do
     model:SetAttribute("Price", info.price)
     model:SetAttribute("OwnerUserId", 0)
     model.PrimaryPart = base
-    properties[id] = nil
     accessLists[id] = {}
     buildInterior(id, info)
 end
@@ -156,8 +156,12 @@ Players.PlayerAdded:Connect(function(player)
             if keysOk and type(ids) == "table" then
                 for _, id in ipairs(ids) do
                     local numericId = tonumber(id)
-                    if numericId and numericId ~= player.UserId then accessLists[propertyId][numericId] = true end
+                    if numericId and numericId ~= player.UserId then
+                        accessLists[propertyId][numericId] = true
+                    end
                 end
+            elseif not keysOk then
+                warn("House keys load failed for " .. propertyId)
             end
         else
             warn("Property ownership mismatch for " .. player.Name)
@@ -169,19 +173,18 @@ end)
 
 buyRemote.OnServerEvent:Connect(function(player, propertyId)
     local info = catalog[propertyId]
-    if not info then return end
+    if not info or purchaseLocks[player.UserId] then return end
+    purchaseLocks[player.UserId] = true
     if playerHomes[player.UserId] then
         notify:FireClient(player, "Tu possèdes déjà un logement.")
-        return
-    end
-    if properties[propertyId] then
-        notify:FireClient(player, "Ce logement est déjà vendu.")
+        purchaseLocks[player.UserId] = nil
         return
     end
     local stats = player:FindFirstChild("leaderstats")
     local cash = stats and stats:FindFirstChild("Argent")
     if not cash or cash.Value < info.price then
         notify:FireClient(player, "Pas assez d'argent liquide pour cet achat.")
+        purchaseLocks[player.UserId] = nil
         return
     end
     local claimOk, claimedOwner = pcall(function()
@@ -192,6 +195,7 @@ buyRemote.OnServerEvent:Connect(function(player, propertyId)
     end)
     if not claimOk or (claimedOwner ~= player.UserId and claimedOwner ~= tostring(player.UserId)) then
         notify:FireClient(player, "Impossible d'acheter : logement indisponible.")
+        purchaseLocks[player.UserId] = nil
         return
     end
     local saveOk = pcall(function()
@@ -205,51 +209,130 @@ buyRemote.OnServerEvent:Connect(function(player, propertyId)
             end)
         end)
         notify:FireClient(player, "Erreur de sauvegarde : achat annulé.")
+        purchaseLocks[player.UserId] = nil
         return
     end
     cash.Value -= info.price
     playerHomes[player.UserId] = propertyId
     setOwner(propertyId, player.UserId, player.Name)
     notify:FireClient(player, "Félicitations ! Tu as acheté : " .. propertyId .. ".")
+    purchaseLocks[player.UserId] = nil
 end)
 
+local function resolveTargetName(name)
+    if type(name) ~= "string" or #name < 3 or #name > 20 or not name:match("^[%w_]+$") then
+        return nil
+    end
+    local ok, userId = pcall(function()
+        return Players:GetUserIdFromNameAsync(name)
+    end)
+    if ok and type(userId) == "number" then return userId end
+    return nil
+end
+
+local function saveKeyChange(propertyId, targetId, shouldHaveKey)
+    local result
+    local ok = pcall(function()
+        result = keysStore:UpdateAsync("keys_" .. propertyId, function(old)
+            local set = {}
+            if type(old) == "table" then
+                for _, value in ipairs(old) do
+                    local id = tonumber(value)
+                    if id and id ~= targetId then set[id] = true end
+                end
+            end
+            if shouldHaveKey then set[targetId] = true end
+            local newList = {}
+            for id in pairs(set) do table.insert(newList, tostring(id)) end
+            return newList
+        end)
+    end)
+    if not ok then return false end
+    accessLists[propertyId] = {}
+    for _, value in ipairs(result or {}) do
+        local id = tonumber(value)
+        if id then accessLists[propertyId][id] = true end
+    end
+    return true
+end
+
 keyRemote.OnServerEvent:Connect(function(player, targetName)
-    if type(targetName) ~= "string" or #targetName < 3 or #targetName > 20 or not targetName:match("^[%w_]+$") then return end
+    if keyActionLocks[player.UserId] then return end
+    keyActionLocks[player.UserId] = true
     local propertyId = playerHomes[player.UserId]
     if not propertyId or properties[propertyId] ~= player.UserId then
         notify:FireClient(player, "Tu dois posséder un logement pour partager ses clés.")
+        keyActionLocks[player.UserId] = nil
         return
     end
-    local ok, targetId = pcall(function()
-        return Players:GetUserIdFromNameAsync(targetName)
-    end)
-    if not ok or type(targetId) ~= "number" then
-        notify:FireClient(player, "Nom Roblox introuvable.")
+    local targetId = resolveTargetName(targetName)
+    if not targetId then
+        notify:FireClient(player, "Nom Roblox introuvable ou invalide.")
+        keyActionLocks[player.UserId] = nil
         return
     end
     if targetId == player.UserId then
         notify:FireClient(player, "Tu possèdes déjà les clés.")
+        keyActionLocks[player.UserId] = nil
         return
     end
     local targetPlayer = Players:GetPlayerByUserId(targetId)
     if not targetPlayer then
         notify:FireClient(player, "Le joueur doit être connecté pour recevoir les clés.")
+        keyActionLocks[player.UserId] = nil
         return
     end
-    local ids = {}
-    for id in pairs(accessLists[propertyId]) do table.insert(ids, tostring(id)) end
-    accessLists[propertyId][targetId] = true
-    table.insert(ids, tostring(targetId))
-    local saveOk = pcall(function()
-        keysStore:SetAsync("keys_" .. propertyId, ids)
-    end)
-    if not saveOk then
-        accessLists[propertyId][targetId] = nil
+    if accessLists[propertyId][targetId] then
+        notify:FireClient(player, "Ce joueur possède déjà les clés.")
+        keyActionLocks[player.UserId] = nil
+        return
+    end
+    if not saveKeyChange(propertyId, targetId, true) then
         notify:FireClient(player, "Impossible de sauvegarder les clés.")
+        keyActionLocks[player.UserId] = nil
         return
     end
     notify:FireClient(player, "Clés partagées avec " .. targetName .. ".")
     notify:FireClient(targetPlayer, "Tu as reçu les clés du logement de " .. player.Name .. ".")
+    keyActionLocks[player.UserId] = nil
+end)
+
+revokeRemote.OnServerEvent:Connect(function(player, targetName)
+    if keyActionLocks[player.UserId] then return end
+    keyActionLocks[player.UserId] = true
+    local propertyId = playerHomes[player.UserId]
+    if not propertyId or properties[propertyId] ~= player.UserId then
+        notify:FireClient(player, "Tu dois posséder un logement pour gérer les clés.")
+        keyActionLocks[player.UserId] = nil
+        return
+    end
+    local targetId = resolveTargetName(targetName)
+    if not targetId then
+        notify:FireClient(player, "Nom Roblox introuvable ou invalide.")
+        keyActionLocks[player.UserId] = nil
+        return
+    end
+    if not accessLists[propertyId][targetId] then
+        notify:FireClient(player, "Ce joueur n'a pas les clés.")
+        keyActionLocks[player.UserId] = nil
+        return
+    end
+    if not saveKeyChange(propertyId, targetId, false) then
+        notify:FireClient(player, "Impossible de mettre à jour les clés.")
+        keyActionLocks[player.UserId] = nil
+        return
+    end
+    local targetPlayer = Players:GetPlayerByUserId(targetId)
+    notify:FireClient(player, "Clés retirées à " .. targetName .. ".")
+    if targetPlayer then
+        notify:FireClient(targetPlayer, "Le propriétaire t'a retiré les clés de son logement.")
+    end
+    keyActionLocks[player.UserId] = nil
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    purchaseLocks[player.UserId] = nil
+    keyActionLocks[player.UserId] = nil
 end)
 
 print("CITY LIFE RP - logements, intérieurs et clés chargés")
