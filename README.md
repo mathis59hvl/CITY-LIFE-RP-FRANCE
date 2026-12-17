@@ -5,10 +5,12 @@ Projet Roblox de roleplay français en monde ouvert. Cette première version con
 ## Contenu actuel
 
 - Configuration de projet compatible avec Rojo.
-- Données joueur : argent et métier.
+- Données joueur : argent liquide et métier.
 - Sauvegarde avec DataStoreService.
 - Salaires automatiques selon le métier.
-- Choix de métier depuis une interface mobile.
+- Banque avec solde persistant séparé, dépôts et retraits de 100 € et 500 €.
+- Contrôles serveur des opérations bancaires, montants autorisés et anti-spam.
+- Interface mobile initiale avec panneau bancaire et affichage des soldes.
 - Bouton de création d'un véhicule de test.
 - Génération d'une petite ville de départ avec routes, immeubles et parc.
 - Système de police côté serveur : amendes, interpellation et garde à vue temporaire.
@@ -35,16 +37,15 @@ GitHub stocke le code source, mais ne publie pas une expérience Roblox. La publ
 ## Feuille de route
 
 - [x] Base de données joueur et métiers
-- [x] Interface mobile initiale
+- [x] Banque et transferts liquide / compte bancaire
+- [x] Interface mobile initiale et panneau bancaire
 - [x] Ville de départ générée
 - [x] Véhicule de service avec gyrophares visuels
 - [x] Premiers radars et amendes automatiques
-- [ ] Véhicules conduisibles avec physique réaliste
 - [x] Première interface de garage et sortie de véhicules payante
 - [ ] Propriété persistante, achat définitif et personnalisation
 - [x] Premières interactions de police : amendes et interpellation RP
-- [ ] Radars, limitations de vitesse et interventions avancées
-- [ ] Logements, banque et économie avancée
-- [ ] Téléphone, GPS et services
+- [ ] Véhicules conduisibles avec physique réaliste
+- [ ] Logements, téléphone, GPS et services
 - [ ] PNJ, trafic et météo dynamique
 - [ ] Optimisation mobile et tests multijoueurs
