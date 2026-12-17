@@ -140,10 +140,12 @@ if stats then
 end
 
 notify.OnClientEvent:Connect(function(message)
-    game:GetService("StarterGui"):SetCore("SendNotification", {
-        Title = "CITY LIFE RP",
-        Text = tostring(message),
-        Duration = 4
-    })
+    pcall(function()
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title = "CITY LIFE RP",
+            Text = tostring(message),
+            Duration = 4
+        })
+    end)
     refreshBalance()
 end)
