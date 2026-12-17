@@ -11,6 +11,9 @@ local notify = remotes:WaitForChild("Notify")
 local request = remotes:FindFirstChild("GarageVehicle") or Instance.new("RemoteEvent")
 request.Name = "GarageVehicle"
 request.Parent = remotes
+local ownedRequest = remotes:FindFirstChild("SpawnOwnedVehicle") or Instance.new("RemoteEvent")
+ownedRequest.Name = "SpawnOwnedVehicle"
+ownedRequest.Parent = remotes
 
 local folder = Workspace:FindFirstChild("PlayerVehicles") or Instance.new("Folder")
 folder.Name = "PlayerVehicles"
@@ -27,7 +30,7 @@ local function tell(player, message)
     notify:FireClient(player, message)
 end
 
-local function createVehicle(player, vehicleName, info)
+local function createVehicle(player, vehicleName, info, isOwnedSpawn)
     local character = player.Character
     local root = character and character:FindFirstChild("HumanoidRootPart")
     if not root then tell(player, "Impossible de sortir le véhicule : personnage introuvable.") return end
@@ -105,7 +108,7 @@ local function createVehicle(player, vehicleName, info)
 
     model.Parent = folder
     seat:Sit(character:FindFirstChildOfClass("Humanoid"))
-    tell(player, vehicleName .. " sorti du garage. Coût : " .. info.price .. " €.")
+    tell(player, vehicleName .. (isOwnedSpawn and " personnel sorti du garage." or " acheté et sorti du garage. Coût : " .. info.price .. " €."))
 end
 
 request.OnServerEvent:Connect(function(player, vehicleName)
@@ -135,7 +138,26 @@ request.OnServerEvent:Connect(function(player, vehicleName)
         return
     end
     money.Value -= info.price
-    createVehicle(player, vehicleName, info)
+    createVehicle(player, vehicleName, info, false)
+end)
+
+ownedRequest.OnServerEvent:Connect(function(player, vehicleName)
+    if type(vehicleName) ~= "string" or not CATALOG[vehicleName] then return end
+    local now = os.clock()
+    if cooldown[player] and now - cooldown[player] < 3 then return end
+    cooldown[player] = now
+    local ok, owned = pcall(function()
+        return ownershipStore:GetAsync("user_" .. player.UserId)
+    end)
+    if not ok then
+        tell(player, "Garage indisponible : impossible de vérifier tes véhicules.")
+        return
+    end
+    if type(owned) ~= "table" or (tonumber(owned[vehicleName]) or 0) < 1 then
+        tell(player, "Tu ne possèdes pas de " .. vehicleName .. ".")
+        return
+    end
+    createVehicle(player, vehicleName, CATALOG[vehicleName], true)
 end)
 
 Players.PlayerRemoving:Connect(function(player)
