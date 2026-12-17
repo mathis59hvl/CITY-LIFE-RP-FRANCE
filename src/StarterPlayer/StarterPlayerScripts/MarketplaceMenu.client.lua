@@ -7,6 +7,18 @@ local remotes = ReplicatedStorage:WaitForChild("MarketplaceRemotes")
 local createAd = remotes:WaitForChild("CreateAd")
 local getAds = remotes:WaitForChild("GetAds")
 local removeAd = remotes:WaitForChild("RemoveAd")
+local StarterGui = game:GetService("StarterGui")
+
+local function showNotice(message)
+    local ok = pcall(function()
+        StarterGui:SetCore("SendNotification", {
+            Title = "CITY LIFE RP - Annonces",
+            Text = tostring(message),
+            Duration = 5
+        })
+    end)
+    if not ok then warn(tostring(message)) end
+end
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "MarketplaceMenu"
@@ -112,9 +124,9 @@ player.Chatted:Connect(function(message)
         local ok, success, result = pcall(function()
             return createAd:InvokeServer(parts[1], parts[2], parts[3], tonumber(parts[4]))
         end)
-        warn(ok and tostring(result) or "Erreur marketplace.")
+        showNotice(ok and tostring(result) or "Erreur marketplace.")
         if panel.Visible then refresh() end
     else
-        warn("Format : /annonce Voiture | Titre | Description | Prix")
+        showNotice("Format : /annonce Voiture | Titre | Description | Prix")
     end
 end)
