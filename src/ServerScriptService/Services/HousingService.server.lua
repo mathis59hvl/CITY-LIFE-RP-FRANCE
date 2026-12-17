@@ -140,6 +140,7 @@ for id, info in pairs(catalog) do
 end
 
 Players.PlayerAdded:Connect(function(player)
+    player:SetAttribute("HousingLoaded", false)
     local ok, propertyId = pcall(function()
         return ownershipStore:GetAsync("player_" .. player.UserId)
     end)
@@ -169,11 +170,16 @@ Players.PlayerAdded:Connect(function(player)
     elseif not ok then
         warn("House data load failed for " .. player.Name)
     end
+    player:SetAttribute("HousingLoaded", ok == true)
 end)
 
 buyRemote.OnServerEvent:Connect(function(player, propertyId)
     local info = catalog[propertyId]
     if not info or purchaseLocks[player.UserId] then return end
+    if player:GetAttribute("HousingLoaded") ~= true then
+        notify:FireClient(player, "Logements indisponibles : chargement des données en cours ou en échec.")
+        return
+    end
     purchaseLocks[player.UserId] = true
     if playerHomes[player.UserId] then
         notify:FireClient(player, "Tu possèdes déjà un logement.")
