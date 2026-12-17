@@ -84,7 +84,7 @@ local function createVehicle(player, vehicleName, info, isOwnedSpawn)
         wheel.Name = "Roue"
         wheel.Shape = Enum.PartType.Cylinder
         wheel.Size = Vector3.new(1.2, vehicleName == "Moto" and 1.25 or 2, vehicleName == "Moto" and 1.25 or 2)
-        wheel.CFrame = body.CFrame * CFrame.new(offset) * CFrame.Angles(0, 0, math.rad(90))
+        wheel.CFrame = body.CFrame * CFrame.new(offset)
         wheel.Color = Color3.fromRGB(24, 24, 24)
         wheel.Material = Enum.Material.Rubber
         wheel.Anchored = false
@@ -96,7 +96,7 @@ local function createVehicle(player, vehicleName, info, isOwnedSpawn)
         chassisAttachment.Parent = body
         local wheelAttachment = Instance.new("Attachment")
         wheelAttachment.Name = "AxeRoue"
-        wheelAttachment.Axis = Vector3.new(0, 1, 0)
+        wheelAttachment.Axis = Vector3.new(1, 0, 0)
         wheelAttachment.Parent = wheel
         local hinge = Instance.new("HingeConstraint")
         hinge.Name = "MoteurRoue"
