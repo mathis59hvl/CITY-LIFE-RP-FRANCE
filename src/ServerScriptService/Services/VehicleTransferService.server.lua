@@ -128,6 +128,11 @@ acceptOffer.OnServerInvoke = function(buyer, decision)
         return false, "Transfert annulé : sauvegarde acheteur indisponible."
     end
 
+    local playerVehicles = workspace:FindFirstChild("PlayerVehicles")
+    local sellerVehicle = playerVehicles and playerVehicles:FindFirstChild("Garage_" .. seller.UserId)
+    if sellerVehicle and sellerVehicle:GetAttribute("VehicleType") == offer.vehicle then
+        sellerVehicle:Destroy()
+    end
     bCash.Value -= offer.price
     sCash.Value += offer.price
     busy[seller.UserId], busy[buyer.UserId] = nil, nil
