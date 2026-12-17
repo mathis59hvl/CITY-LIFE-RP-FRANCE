@@ -15,13 +15,16 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 - Petite ville de départ générée.
 - Ambiance dynamique : cycle jour/nuit, alternance soleil/nuages/pluie, feux tricolores cycliques et voitures de trafic décoratives.
 - Trois PNJ piétons avec déplacements simples, dialogues et petites récompenses d'aide (limitées par joueur toutes les 5 minutes et par PNJ).
+- Missions de ville : livraison au garage, document à la mairie et aide au parc. Acceptation au départ, validation à destination et récompense contrôlée côté serveur.
+- Décors français complémentaires : passages piétons, lampadaires, panneaux de direction et abribus.
 
 ## Installation et test
 
 1. Télécharge le dépôt en ZIP depuis GitHub (**Code > Download ZIP**).
 2. Ouvre Roblox Studio sur un ordinateur et importe/synchronise les scripts avec Rojo selon `default.project.json`.
-3. Publie l'expérience puis active **Game Settings > Security > Enable Studio Access to API Services** pour tester les DataStores.
-4. Teste les achats et sauvegardes avec plusieurs comptes dans un serveur de test.
+3. Installe Rojo sur l'ordinateur et le plugin Rojo dans Roblox Studio, puis lance `rojo serve` dans le dossier du projet et connecte le plugin à `localhost:34872`.
+4. Vérifie que les dossiers apparaissent sous les services Roblox, puis utilise **File > Publish to Roblox** pour publier une première version privée.
+5. Active **Game Settings > Security > Enable Studio Access to API Services** uniquement pour les tests de sauvegarde, puis teste avec plusieurs joueurs.
 
 ## Limites
 
@@ -38,7 +41,9 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] Vente de véhicules possédés entre joueurs proches, paiement automatique et transfert de propriété sauvegardé (catalogue prototype)
 - [x] Sortie gratuite des catégories de véhicules déjà possédées depuis le garage personnel
 - [ ] Garage avec modèles personnalisés, inventaire détaillé, direction assistée par roues pivotantes et suspension réaliste
-- [ ] PNJ avec emplois, missions scénarisées et trafic routier piloté par IA
+- [x] Missions de livraison et d'aide avec départ, destination et paiement côté serveur
+- [ ] PNJ avec emplois et missions scénarisées avancées ; trafic routier piloté par IA
 - [x] Interactions de dialogue avec PNJ et petites récompenses temporisées
 - [x] PNJ piétons avec déplacements de base dans le parc
 - [x] Cycle jour/nuit, météo cyclique, feux tricolores et trafic décoratif (non interactif)
+- [x] Détails de voirie française : passages piétons, éclairage, panneaux et abribus
