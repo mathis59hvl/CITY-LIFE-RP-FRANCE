@@ -136,7 +136,7 @@ local function createStarterCar(player)
     local seat = Instance.new("VehicleSeat")
     seat.Name = "Conducteur"
     seat.Size = Vector3.new(2, 0.6, 2)
-    seat.Position = body.Position + Vector3.new(0, 1, 0)
+    seat.CFrame = body.CFrame * CFrame.new(0, 1, 0)
     seat.Anchored = false
     seat.MaxSpeed = 75
     seat.Torque = 8000
