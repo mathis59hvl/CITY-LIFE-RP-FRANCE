@@ -1,6 +1,7 @@
 -- Interface téléphone mobile RP.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local PathfindingService = game:GetService("PathfindingService")
 local player = Players.LocalPlayer
 local remotes = ReplicatedStorage:WaitForChild("CityLifeRemotes")
 local action = remotes:WaitForChild("PhoneAction")
@@ -248,10 +249,15 @@ update.OnClientEvent:Connect(function(data)
 end)
 
 gps.OnClientEvent:Connect(function(place, position)
-    local old = workspace:FindFirstChild("CityLifeGPSWaypoint_" .. player.UserId)
+    local folderName = "CityLifeGPS_" .. player.UserId
+    local old = workspace:FindFirstChild(folderName)
     if old then old:Destroy() end
+    local routeFolder = Instance.new("Folder")
+    routeFolder.Name = folderName
+    routeFolder.Parent = workspace
+
     local marker = Instance.new("Part")
-    marker.Name = "CityLifeGPSWaypoint_" .. player.UserId
+    marker.Name = "Destination"
     marker.Shape = Enum.PartType.Ball
     marker.Size = Vector3.new(3, 3, 3)
     marker.Position = position + Vector3.new(0, 4, 0)
@@ -259,7 +265,8 @@ gps.OnClientEvent:Connect(function(place, position)
     marker.CanCollide = false
     marker.Material = Enum.Material.Neon
     marker.Color = Color3.fromRGB(40, 180, 255)
-    marker.Parent = workspace
+    marker.Parent = routeFolder
+
     local billboard = Instance.new("BillboardGui")
     billboard.Size = UDim2.fromOffset(180, 42)
     billboard.StudsOffset = Vector3.new(0, 3, 0)
@@ -273,6 +280,40 @@ gps.OnClientEvent:Connect(function(place, position)
     label.TextStrokeTransparency = 0
     label.TextScaled = true
     label.Parent = billboard
+
+    local character = player.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+    if not root then return end
+    local pathObject = PathfindingService:CreatePath({
+        AgentRadius = 3, AgentHeight = 5, AgentCanJump = true,
+        WaypointSpacing = 10
+    })
+    local ok = pcall(function()
+        pathObject:ComputeAsync(root.Position, position)
+    end)
+    local points = {}
+    if ok and pathObject.Status == Enum.PathStatus.Success then
+        for _, waypoint in ipairs(pathObject:GetWaypoints()) do
+            table.insert(points, waypoint.Position + Vector3.new(0, 0.6, 0))
+        end
+    else
+        table.insert(points, root.Position + Vector3.new(0, 0.6, 0))
+        table.insert(points, position + Vector3.new(0, 0.6, 0))
+        status.Text = "GPS : itinéraire direct provisoire vers " .. tostring(place)
+    end
+    for i = 1, #points - 1 do
+        local a, b = points[i], points[i + 1]
+        local delta = b - a
+        local segment = Instance.new("Part")
+        segment.Name = "RouteGPS"
+        segment.Anchored = true
+        segment.CanCollide = false
+        segment.Material = Enum.Material.Neon
+        segment.Color = Color3.fromRGB(35, 155, 255)
+        segment.Size = Vector3.new(0.45, 0.18, delta.Magnitude)
+        segment.CFrame = CFrame.lookAt((a + b) / 2, b)
+        segment.Parent = routeFolder
+    end
 end)
 
 open.Activated:Connect(function()
