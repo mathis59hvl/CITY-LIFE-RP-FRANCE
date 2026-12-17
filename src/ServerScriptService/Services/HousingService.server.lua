@@ -144,11 +144,15 @@ Players.PlayerAdded:Connect(function(player)
     local ok, propertyId = pcall(function()
         return ownershipStore:GetAsync("player_" .. player.UserId)
     end)
+    local housingLoaded = ok == true
     if ok and type(propertyId) == "string" and catalog[propertyId] then
         local ownerOk, ownerId = pcall(function()
             return ownershipStore:GetAsync("property_" .. propertyId)
         end)
-        if ownerOk and (ownerId == player.UserId or ownerId == tostring(player.UserId)) then
+        if not ownerOk then
+            housingLoaded = false
+            warn("Property owner load failed for " .. player.Name)
+        elseif ownerId == player.UserId or ownerId == tostring(player.UserId) then
             playerHomes[player.UserId] = propertyId
             setOwner(propertyId, player.UserId, player.Name)
             local keysOk, ids = pcall(function()
@@ -162,15 +166,18 @@ Players.PlayerAdded:Connect(function(player)
                     end
                 end
             elseif not keysOk then
+                housingLoaded = false
                 warn("House keys load failed for " .. propertyId)
             end
         else
+            housingLoaded = false
             warn("Property ownership mismatch for " .. player.Name)
         end
     elseif not ok then
+        housingLoaded = false
         warn("House data load failed for " .. player.Name)
     end
-    player:SetAttribute("HousingLoaded", ok == true)
+    player:SetAttribute("HousingLoaded", housingLoaded)
 end)
 
 buyRemote.OnServerEvent:Connect(function(player, propertyId)
