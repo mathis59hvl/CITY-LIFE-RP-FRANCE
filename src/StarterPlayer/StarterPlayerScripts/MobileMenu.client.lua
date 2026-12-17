@@ -5,6 +5,7 @@ local player = Players.LocalPlayer
 local remotes = ReplicatedStorage:WaitForChild("CityLifeRemotes")
 local chooseJob = remotes:WaitForChild("ChooseJob")
 local spawnVehicle = remotes:WaitForChild("SpawnVehicle")
+local spawnEmergency = remotes:WaitForChild("SpawnEmergencyVehicle")
 local notify = remotes:WaitForChild("Notify")
 
 local gui = Instance.new("ScreenGui")
@@ -14,8 +15,8 @@ gui.Parent = player:WaitForChild("PlayerGui")
 
 local panel = Instance.new("Frame")
 panel.Name = "Menu"
-panel.Size = UDim2.fromOffset(220, 260)
-panel.Position = UDim2.new(0, 12, 0.5, -130)
+panel.Size = UDim2.fromOffset(220, 310)
+panel.Position = UDim2.new(0, 12, 0.5, -155)
 panel.BackgroundColor3 = Color3.fromRGB(20, 28, 40)
 panel.BackgroundTransparency = 0.08
 panel.Parent = gui
@@ -64,6 +65,9 @@ addButton("🔧 Métier : Mécanicien", 174, function()
 end)
 addButton("🧑 Métier : Citoyen", 216, function()
     chooseJob:FireServer("Citoyen")
+end)
+addButton("🚨 Véhicule Police / Pompiers", 258, function()
+    spawnEmergency:FireServer()
 end)
 
 notify.OnClientEvent:Connect(function(message)
