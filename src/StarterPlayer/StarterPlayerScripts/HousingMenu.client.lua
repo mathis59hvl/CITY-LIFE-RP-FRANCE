@@ -4,6 +4,7 @@ local player = Players.LocalPlayer
 local remotes = ReplicatedStorage:WaitForChild("CityLifeRemotes")
 local buyProperty = remotes:WaitForChild("BuyProperty")
 local shareKey = remotes:WaitForChild("ShareHouseKey")
+local revokeKey = remotes:WaitForChild("RevokeHouseKey")
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "CityLifeHousingMenu"
@@ -23,7 +24,7 @@ open.Parent = gui
 Instance.new("UICorner", open).CornerRadius = UDim.new(0, 9)
 
 local panel = Instance.new("Frame")
-panel.Size = UDim2.fromOffset(260, 310)
+panel.Size = UDim2.fromOffset(260, 355)
 panel.Position = UDim2.new(1, -272, 0, 60)
 panel.BackgroundColor3 = Color3.fromRGB(20, 28, 40)
 panel.Visible = false
@@ -62,7 +63,7 @@ local hint = Instance.new("TextLabel")
 hint.Size = UDim2.new(1, -16, 0, 34)
 hint.Position = UDim2.fromOffset(8, 180)
 hint.BackgroundTransparency = 1
-hint.Text = "Partager les clés avec un ami connecté :"
+hint.Text = "Partager ou retirer les clés d'un ami connecté :"
 hint.TextColor3 = Color3.fromRGB(220, 225, 235)
 hint.TextWrapped = true
 hint.TextScaled = true
@@ -95,6 +96,23 @@ Instance.new("UICorner", send).CornerRadius = UDim.new(0, 8)
 send.Activated:Connect(function()
     if username.Text ~= "" then
         shareKey:FireServer(username.Text)
+        username.Text = ""
+    end
+end)
+
+local revoke = Instance.new("TextButton")
+revoke.Size = UDim2.new(1, -20, 0, 38)
+revoke.Position = UDim2.fromOffset(10, 304)
+revoke.BackgroundColor3 = Color3.fromRGB(150, 65, 65)
+revoke.TextColor3 = Color3.new(1, 1, 1)
+revoke.Text = "🚫 Retirer les clés"
+revoke.TextScaled = true
+revoke.Font = Enum.Font.GothamBold
+revoke.Parent = panel
+Instance.new("UICorner", revoke).CornerRadius = UDim.new(0, 8)
+revoke.Activated:Connect(function()
+    if username.Text ~= "" then
+        revokeKey:FireServer(username.Text)
         username.Text = ""
     end
 end)
