@@ -12,8 +12,8 @@ folder.Parent = Workspace
 folder:ClearAllChildren()
 
 local missions = {
-    {name="Livraison au garage", giver=Vector3.new(35,2,70), target=Vector3.new(155,2,35), reward=180, description="Apporte le colis au garage."},
-    {name="Document à la mairie", giver=Vector3.new(-65,2,35), target=Vector3.new(85,2,155), reward=140, description="Dépose le document à la mairie."},
+    {name="Livraison au garage", giver=Vector3.new(0,2,60), target=Vector3.new(85,2,0), reward=180, description="Apporte le colis au garage."},
+    {name="Document à la mairie", giver=Vector3.new(-85,2,0), target=Vector3.new(0,2,150), reward=140, description="Dépose le document à la mairie."},
     {name="Aide au parc", giver=Vector3.new(115,2,115), target=Vector3.new(195,2,185), reward=110, description="Rejoins le point d'aide dans le parc."},
 }
 local active = {}
