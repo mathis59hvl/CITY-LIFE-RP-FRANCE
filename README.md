@@ -13,6 +13,7 @@ Projet Roblox de roleplay français en monde ouvert. Cette première version con
 - Génération d'une petite ville de départ avec routes, immeubles et parc.
 - Système de police côté serveur : amendes, interpellation et garde à vue temporaire.
 - Véhicule de service Police / Pompiers avec rampe lumineuse clignotante.
+- Garage prototype avec citadine (800 €), moto (500 €) et camion (1 800 €), paiement contrôlé côté serveur.
 - Premiers radars RP : contrôle de vitesse à 50 km/h et amende automatique en cas d'excès.
 
 ## Métiers de départ
@@ -39,7 +40,8 @@ GitHub stocke le code source, mais ne publie pas une expérience Roblox. La publ
 - [x] Véhicule de service avec gyrophares visuels
 - [x] Premiers radars et amendes automatiques
 - [ ] Véhicules conduisibles avec physique réaliste
-- [ ] Garage, achat et personnalisation
+- [x] Première interface de garage et sortie de véhicules payante
+- [ ] Propriété persistante, achat définitif et personnalisation
 - [x] Premières interactions de police : amendes et interpellation RP
 - [ ] Radars, limitations de vitesse et interventions avancées
 - [ ] Logements, banque et économie avancée
