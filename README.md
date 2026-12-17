@@ -32,6 +32,7 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] Achat de propriétés, intérieurs et clés
 - [ ] SMS persistants et historique des appels
 - [ ] GPS routier suivant les routes réelles de la carte
-- [ ] Annonces immobilières et marketplace
+- [x] Petites annonces persistantes (voitures, logements, objets) ; publication et retrait par le vendeur
+- [ ] Achat/cession sécurisée de véhicules et logements entre joueurs
 - [ ] Véhicules avec physique réaliste et propriété persistante
 - [ ] PNJ, trafic, météo et optimisation mobile
