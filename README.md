@@ -8,7 +8,7 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 - Banque avec solde persistant, dépôts et retraits.
 - Téléphone mobile RP : contacts des joueurs connectés, SMS en jeu, appels simulés avec réponse/raccrochage et GPS vers des lieux prédéfinis.
 - SMS persistants et historique des appels (60 dernières entrées par joueur) ; échanges en direct limités aux joueurs du même serveur. Les appels sont simulés, sans transmission vocale.
-- GPS avec repère lumineux dans le monde.
+- GPS avec repère lumineux et tracé d'itinéraire calculé par PathfindingService (itinéraire direct de secours si aucun chemin n'est trouvé).
 - Agence immobilière mobile : appartement (2 500 €), maison (6 500 €), villa (15 000 €).
 - Achat de propriété persistant, intérieurs prototypes visitables, clés partageables et révocables.
 - Garage personnel : sortie gratuite des catégories de véhicules déjà possédées ; achats, véhicules de service, police RP et radars. Les véhicules restent des prototypes à roues soudées, sans physique de conduite réaliste.
@@ -31,7 +31,7 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] Téléphone RP : contacts, SMS, appels simulés et GPS
 - [x] Achat de propriétés, intérieurs et clés
 - [x] SMS persistants et historique des appels
-- [ ] GPS routier suivant les routes réelles de la carte
+- [x] Tracé GPS calculé selon le système de navigation Roblox ; à ajuster avec la carte finale et ses trottoirs
 - [x] Petites annonces persistantes (voitures, logements, objets) ; publication et retrait par le vendeur
 - [x] Vente de véhicules possédés entre joueurs proches, paiement automatique et transfert de propriété sauvegardé (catalogue prototype)
 - [x] Sortie gratuite des catégories de véhicules déjà possédées depuis le garage personnel\n- [ ] Garage avec modèles personnalisés, inventaire détaillé et véhicules à physique réaliste
