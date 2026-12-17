@@ -1,0 +1,2 @@
+La ville de départ est générée par le script serveur Main.server.lua dans cette première version.
+Les rues, bâtiments détaillés, intérieurs, feux tricolores et quartiers seront ajoutés dans les prochaines versions.
