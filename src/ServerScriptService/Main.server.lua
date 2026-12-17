@@ -127,7 +127,7 @@ local function createStarterCar(player)
     local body = Instance.new("Part")
     body.Name = "Carrosserie"
     body.Size = Vector3.new(7, 1.2, 11)
-    body.Position = root.Position + root.CFrame.LookVector * 18 + Vector3.new(0, 2, 0)
+    body.CFrame = root.CFrame * CFrame.new(0, 2, -18)
     body.Color = Color3.fromRGB(25, 85, 160)
     body.Material = Enum.Material.SmoothPlastic
     body.Anchored = false
@@ -147,27 +147,50 @@ local function createStarterCar(player)
     weld.Part1 = seat
     weld.Parent = body
 
-    for _, x in ipairs({-3, 3}) do
-        for _, z in ipairs({-3.5, 3.5}) do
-            local wheel = Instance.new("Part")
-            wheel.Name = "Roue"
-            wheel.Shape = Enum.PartType.Cylinder
-            wheel.Size = Vector3.new(1.2, 2, 2)
-            wheel.Position = body.Position + Vector3.new(x, -0.5, z)
-            wheel.Color = Color3.fromRGB(25, 25, 25)
-            wheel.Anchored = false
-            wheel.Parent = model
-            local wc = Instance.new("WeldConstraint")
-            wc.Part0 = body
-            wc.Part1 = wheel
-            wc.Parent = body
-        end
+    local driveHinges = {}
+    for _, offset in ipairs({
+        Vector3.new(-2.5, -0.55, -3.5), Vector3.new(2.5, -0.55, -3.5),
+        Vector3.new(-2.5, -0.55, 3.5), Vector3.new(2.5, -0.55, 3.5)
+    }) do
+        local wheel = Instance.new("Part")
+        wheel.Name = "Roue"
+        wheel.Shape = Enum.PartType.Cylinder
+        wheel.Size = Vector3.new(1.2, 2, 2)
+        wheel.CFrame = body.CFrame * CFrame.new(offset)
+        wheel.Color = Color3.fromRGB(25, 25, 25)
+        wheel.Material = Enum.Material.Rubber
+        wheel.Anchored = false
+        wheel.Parent = model
+        local chassisAttachment = Instance.new("Attachment")
+        chassisAttachment.Position = offset
+        chassisAttachment.Axis = Vector3.new(1, 0, 0)
+        chassisAttachment.Parent = body
+        local wheelAttachment = Instance.new("Attachment")
+        wheelAttachment.Axis = Vector3.new(1, 0, 0)
+        wheelAttachment.Parent = wheel
+        local hinge = Instance.new("HingeConstraint")
+        hinge.Attachment0 = chassisAttachment
+        hinge.Attachment1 = wheelAttachment
+        hinge.ActuatorType = Enum.ActuatorType.Motor
+        hinge.MotorMaxTorque = 30000
+        hinge.AngularVelocity = 0
+        hinge.Parent = model
+        table.insert(driveHinges, hinge)
     end
 
     model.PrimaryPart = body
     model.Parent = vehicleFolder
-    model:PivotTo(CFrame.new(body.Position))
+    pcall(function() body:SetNetworkOwner(player) end)
     seat:Sit(character:FindFirstChildOfClass("Humanoid"))
+    task.spawn(function()
+        while model.Parent and seat.Parent do
+            local throttle = seat.Occupant and seat.ThrottleFloat or 0
+            for _, hinge in ipairs(driveHinges) do
+                if hinge.Parent then hinge.AngularVelocity = throttle * 18 end
+            end
+            task.wait(0.08)
+        end
+    end)
 end
 
 spawnVehicle.OnServerEvent:Connect(function(player)
