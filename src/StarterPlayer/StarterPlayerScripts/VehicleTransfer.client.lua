@@ -9,9 +9,9 @@ local offer = remotes:WaitForChild("VehicleTransferOffer")
 
 player.Chatted:Connect(function(message)
     local lower = message:lower()
-    if lower:sub(1,13) == "/ventevoiture" then
+    if lower:sub(1,12) == "/ventevoiture" then
         local parts = {}
-        for part in (message:sub(15).."|"):gmatch("(.-)|") do
+        for part in (message:sub(14).."|"):gmatch("(.-)|") do
             table.insert(parts, part:match("^%s*(.-)%s*$"))
         end
         if #parts ~= 3 then
