@@ -47,3 +47,19 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] PNJ piétons avec déplacements de base dans le parc
 - [x] Cycle jour/nuit, météo cyclique, feux tricolores et trafic décoratif (non interactif)
 - [x] Détails de voirie française : passages piétons, éclairage, panneaux et abribus
+
+
+## Commandes de vente de véhicule
+- Vendeur : `/ventevoiture NomJoueur | Citadine/Moto/Camion | Prix`
+- Acheteur : `/acceptervente` pour accepter ou `/refuservente` pour refuser dans les 30 secondes.
+- Une offre ne transfère rien et ne prélève aucun argent tant que l'acheteur ne l'a pas acceptée.
+
+## Contrôles de revue ajoutés
+- Le chargement des données principales est maintenant obligatoire avant de démarrer la session ; en cas d'échec DataStore, le joueur est déconnecté plutôt que de risquer d'écraser sa sauvegarde avec des valeurs temporaires.
+- Les achats de logement sont bloqués tant que les données de propriété ne sont pas chargées.
+- Les roues prototypes utilisent des charnières motorisées et un axe d'essieu horizontal ; le comportement reste expérimental.
+- Les commandes de vente et les coordonnées de missions ont été corrigées.
+- Les notifications mobiles sont protégées si l'interface Roblox n'est pas encore prête.
+- Les interpellations empêchent les arrestations répétées pendant la garde à vue et restaurent la vitesse de déplacement à la fin.
+
+**Limite de vérification :** revue statique des fichiers du dépôt uniquement. Aucun lancement Roblox Studio, test multi-joueur, compilation Rojo ou test réel des DataStores n'a été exécuté dans cet environnement.
