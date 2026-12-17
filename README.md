@@ -1,2 +1,42 @@
-# CITY-LIFE-RP-FRANCE
-Jeu Roblox RP français en monde ouvert : ville réaliste, voitures, motos, camions, conduite manuelle, police, gendarmerie, pompiers, métiers, économie, immobilier, GPS, météo dynamique et multijoueur. Compatible PC et mobile.
+# 🇫🇷 CITY LIFE RP – FRANCE
+
+Projet Roblox de roleplay français en monde ouvert. Cette première version contient une base technique à développer dans Roblox Studio.
+
+## Contenu actuel
+
+- Configuration de projet compatible avec Rojo.
+- Données joueur : argent et métier.
+- Sauvegarde avec DataStoreService.
+- Salaires automatiques selon le métier.
+- Choix de métier depuis une interface mobile.
+- Bouton de création d'un véhicule de test.
+- Génération d'une petite ville de départ avec routes, immeubles et parc.
+
+## Métiers de départ
+
+Citoyen, Policier, Pompier, Mécanicien, Chauffeur et Livreur.
+
+## Installation
+
+1. Télécharge le dépôt en ZIP depuis GitHub (bouton **Code** puis **Download ZIP**).
+2. Ouvre Roblox Studio sur un ordinateur.
+3. Installe Rojo si tu souhaites synchroniser directement les fichiers du projet, puis utilise `default.project.json`.
+4. Sinon, crée les scripts dans les emplacements indiqués par l'arborescence `src` et copie leur contenu.
+5. Pour tester les sauvegardes dans Studio : publie d'abord l'expérience, puis active **Game Settings > Security > Enable Studio Access to API Services**.
+
+## Important
+
+GitHub stocke le code source, mais ne publie pas une expérience Roblox. La publication et les tests en jeu nécessitent Roblox Studio, qui n'a pas de version officielle Android. Le véhicule actuel est un prototype visuel et doit encore recevoir un vrai système de roues, suspension et conduite. La ville est une génération de départ, pas encore une métropole détaillée.
+
+## Feuille de route
+
+- [x] Base de données joueur et métiers
+- [x] Interface mobile initiale
+- [x] Ville de départ générée
+- [ ] Véhicules conduisibles avec physique réaliste
+- [ ] Garage, achat et personnalisation
+- [ ] Police, interventions et infractions
+- [ ] Logements, banque et économie avancée
+- [ ] Téléphone, GPS et services
+- [ ] PNJ, trafic et météo dynamique
+- [ ] Optimisation mobile et tests multijoueurs
