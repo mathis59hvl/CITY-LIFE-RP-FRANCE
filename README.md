@@ -8,9 +8,10 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 - Banque avec solde persistant, dépôts et retraits.
 - Agence immobilière mobile : appartement (2 500 €), maison (6 500 €), villa (15 000 €).
 - Achat de propriété persistant avec contrôle serveur et attribution unique.
-- Intérieurs prototypes séparés, meublés et visitables par téléportation depuis la porte.
-- Sortie depuis l'intérieur et contrôle d'accès.
-- Clés partageables avec un ami connecté via son nom Roblox exact ; accès sauvegardé.
+- Intérieurs prototypes visitables par téléportation depuis la porte et sortie depuis l'intérieur.
+- Clés partageables avec un ami connecté via son nom Roblox exact.
+- Révocation des clés depuis l'interface, sauvegardée dans le DataStore ; accès retiré immédiatement sur le serveur.
+- Contrôles serveur, validation des noms et verrouillage des opérations sensibles.
 - Garage prototype, véhicules de service, police RP et radars.
 - Petite ville de départ générée.
 
@@ -23,15 +24,14 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 
 ## Limites
 
-Le projet est un code source en cours de développement, pas une expérience publiée ou testée. Les intérieurs sont des pièces simples prototypes, pas des appartements détaillés. Le partage de clés est limité aux joueurs connectés au moment du partage. Il n'y a pas encore de révocation des clés depuis l'interface. Roblox Studio nécessite un ordinateur ; il n'existe pas de version officielle Android.
+Le projet est un code source en cours de développement, pas une expérience publiée ou testée. Les intérieurs sont des pièces simples prototypes, pas des appartements détaillés. Le partage et le retrait des clés ciblent les joueurs par leur nom Roblox exact ; pour partager une clé, le destinataire doit être connecté. Roblox Studio nécessite un ordinateur ; il n'existe pas de version officielle Android.
 
 ## Feuille de route
 
 - [x] Banque, métiers, salaires et sauvegardes
 - [x] Achat de propriétés et sauvegarde du propriétaire
 - [x] Intérieurs visitables et sortie
-- [x] Partage persistant de clés avec un joueur connecté
-- [ ] Révocation des clés et gestion avancée des invités
+- [x] Partage et révocation persistants des clés
 - [ ] Intérieurs détaillés et personnalisation
 - [ ] Véhicules avec physique réaliste et propriété persistante
 - [ ] Téléphone, GPS, PNJ, trafic et météo
