@@ -7,7 +7,7 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 - Données joueur : argent liquide, métier, salaires et sauvegarde.
 - Banque avec solde persistant, dépôts et retraits.
 - Téléphone mobile RP : contacts des joueurs connectés, SMS en jeu, appels simulés avec réponse/raccrochage et GPS vers des lieux prédéfinis.
-- SMS et appels limités aux joueurs présents dans le même serveur ; les appels sont des interactions RP, sans transmission vocale.
+- SMS persistants et historique des appels (60 dernières entrées par joueur) ; échanges en direct limités aux joueurs du même serveur. Les appels sont simulés, sans transmission vocale.
 - GPS avec repère lumineux dans le monde.
 - Agence immobilière mobile : appartement (2 500 €), maison (6 500 €), villa (15 000 €).
 - Achat de propriété persistant, intérieurs prototypes visitables, clés partageables et révocables.
@@ -30,7 +30,7 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] Banque, métiers, salaires et sauvegardes
 - [x] Téléphone RP : contacts, SMS, appels simulés et GPS
 - [x] Achat de propriétés, intérieurs et clés
-- [ ] SMS persistants et historique des appels
+- [x] SMS persistants et historique des appels
 - [ ] GPS routier suivant les routes réelles de la carte
 - [x] Petites annonces persistantes (voitures, logements, objets) ; publication et retrait par le vendeur
 - [x] Vente de véhicules possédés entre joueurs proches, paiement automatique et transfert de propriété sauvegardé (catalogue prototype)
