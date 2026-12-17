@@ -7,6 +7,7 @@ local FINE_AMOUNT = 135
 local JAIL_SECONDS = 60
 local MAX_DISTANCE = 12
 local cooldowns = {}
+local jailedPlayers = {}
 
 local jail = Workspace:FindFirstChild("PoliceJail") or Instance.new("Folder")
 jail.Name = "PoliceJail"
@@ -107,12 +108,19 @@ local function attachPrompts(player, character)
     arrestPrompt.Parent = root
 
     arrestPrompt.Triggered:Connect(function(officer)
+        if jailedPlayers[player.UserId] then
+            notify(officer, "Cette personne est déjà en garde à vue.")
+            return
+        end
         if not canAct(officer, player, "arrest") then return end
         local targetCharacter = player.Character
         local targetRoot = targetCharacter and targetCharacter:FindFirstChild("HumanoidRootPart")
         local humanoid = targetCharacter and targetCharacter:FindFirstChildOfClass("Humanoid")
         if not targetRoot or not humanoid then return end
 
+        jailedPlayers[player.UserId] = true
+        local originalWalkSpeed = humanoid.WalkSpeed
+        local originalJumpPower = humanoid.JumpPower
         targetRoot.CFrame = cell.CFrame + Vector3.new(0, 4, 0)
         humanoid.WalkSpeed = 0
         humanoid.JumpPower = 0
@@ -125,11 +133,14 @@ local function attachPrompts(player, character)
                 local newHumanoid = player.Character:FindFirstChildOfClass("Humanoid")
                 if newRoot and newHumanoid then
                     newRoot.CFrame = CFrame.new(0, 5, 25)
-                    newHumanoid.WalkSpeed = 16
-                    newHumanoid.JumpPower = 50
+                    newHumanoid.WalkSpeed = originalWalkSpeed
+                    newHumanoid.JumpPower = originalJumpPower
+                    notify(player, "Fin de garde à vue.")
+                else
                     notify(player, "Fin de garde à vue.")
                 end
             end
+            jailedPlayers[player.UserId] = nil
         end)
     end)
 end
@@ -142,6 +153,9 @@ local function onPlayer(player)
 end
 
 Players.PlayerAdded:Connect(onPlayer)
+Players.PlayerRemoving:Connect(function(player)
+    jailedPlayers[player.UserId] = nil
+end)
 for _, player in ipairs(Players:GetPlayers()) do onPlayer(player) end
 
 print("CITY LIFE RP FRANCE - système police chargé")
