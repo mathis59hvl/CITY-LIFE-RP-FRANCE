@@ -55,6 +55,9 @@ requestOffer.OnServerInvoke = function(seller, targetName, vehicleName, price)
     if not sRoot or not bRoot or (sRoot.Position-bRoot.Position).Magnitude > 25 then
         return false, "L'acheteur doit être à moins de 25 mètres."
     end
+    if pending[buyer.UserId] and os.clock() > pending[buyer.UserId].expires then
+        pending[buyer.UserId] = nil
+    end
     if pending[buyer.UserId] then return false, "Ce joueur a déjà une offre en attente." end
     pending[buyer.UserId] = {
         sellerId=seller.UserId, buyerId=buyer.UserId, vehicle=vehicleName,
