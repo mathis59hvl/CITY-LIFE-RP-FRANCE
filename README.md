@@ -11,7 +11,9 @@ Projet Roblox de roleplay français en monde ouvert. Cette première version con
 - Choix de métier depuis une interface mobile.
 - Bouton de création d'un véhicule de test.
 - Génération d'une petite ville de départ avec routes, immeubles et parc.
-- Système de police côté serveur : amendes de 135 €, interpellation et garde à vue temporaire avec vérification du métier et de la distance.
+- Système de police côté serveur : amendes, interpellation et garde à vue temporaire.
+- Véhicule de service Police / Pompiers avec rampe lumineuse clignotante.
+- Premiers radars RP : contrôle de vitesse à 50 km/h et amende automatique en cas d'excès.
 
 ## Métiers de départ
 
@@ -34,6 +36,8 @@ GitHub stocke le code source, mais ne publie pas une expérience Roblox. La publ
 - [x] Base de données joueur et métiers
 - [x] Interface mobile initiale
 - [x] Ville de départ générée
+- [x] Véhicule de service avec gyrophares visuels
+- [x] Premiers radars et amendes automatiques
 - [ ] Véhicules conduisibles avec physique réaliste
 - [ ] Garage, achat et personnalisation
 - [x] Premières interactions de police : amendes et interpellation RP
