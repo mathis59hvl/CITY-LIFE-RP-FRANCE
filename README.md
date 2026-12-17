@@ -38,6 +38,7 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] Vente de véhicules possédés entre joueurs proches, paiement automatique et transfert de propriété sauvegardé (catalogue prototype)
 - [x] Sortie gratuite des catégories de véhicules déjà possédées depuis le garage personnel
 - [ ] Garage avec modèles personnalisés, inventaire détaillé, direction assistée par roues pivotantes et suspension réaliste
-- [ ] PNJ avec emplois, missions scénarisées et trafic routier piloté par IA\n- [x] Interactions de dialogue avec PNJ et petites récompenses temporisées
+- [ ] PNJ avec emplois, missions scénarisées et trafic routier piloté par IA
+- [x] Interactions de dialogue avec PNJ et petites récompenses temporisées
 - [x] PNJ piétons avec déplacements de base dans le parc
 - [x] Cycle jour/nuit, météo cyclique, feux tricolores et trafic décoratif (non interactif)
