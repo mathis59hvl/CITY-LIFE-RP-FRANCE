@@ -3,6 +3,8 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
+local DataStoreService = game:GetService("DataStoreService")
+local ownershipStore = DataStoreService:GetDataStore("CityLifeRP_VehicleOwnership_v1")
 
 local remotes = ReplicatedStorage:WaitForChild("CityLifeRemotes")
 local notify = remotes:WaitForChild("Notify")
@@ -118,6 +120,18 @@ request.OnServerEvent:Connect(function(player, vehicleName)
     local info = CATALOG[vehicleName]
     if money.Value < info.price then
         tell(player, "Fonds insuffisants. Il faut " .. info.price .. " €.")
+        return
+    end
+    -- Enregistrer la propriété avant de débiter le joueur.
+    local saveOk = pcall(function()
+        ownershipStore:UpdateAsync("user_" .. player.UserId, function(old)
+            old = type(old) == "table" and old or {}
+            old[vehicleName] = (tonumber(old[vehicleName]) or 0) + 1
+            return old
+        end)
+    end)
+    if not saveOk then
+        tell(player, "Achat impossible : sauvegarde des véhicules indisponible.")
         return
     end
     money.Value -= info.price
