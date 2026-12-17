@@ -178,7 +178,7 @@ end
 
 local function tab(text, x, callback)
     local b = Instance.new("TextButton")
-    b.Size = UDim2.new(0.25, -4, 1, 0)
+    b.Size = UDim2.new(0.2, -4, 1, 0)
     b.Position = UDim2.new(x, 0, 0, 0)
     b.BackgroundColor3 = Color3.fromRGB(42, 105, 165)
     b.TextColor3 = Color3.new(1, 1, 1)
@@ -190,9 +190,14 @@ local function tab(text, x, callback)
 end
 
 tab("Contacts", 0, showContacts)
-tab("SMS", 0.25, showSMS)
-tab("Appels", 0.5, showCalls)
-tab("GPS", 0.75, showGPS)
+tab("SMS", 0.2, showSMS)
+tab("Appels", 0.4, showCalls)
+tab("GPS", 0.6, showGPS)
+tab("Hist.", 0.8, function()
+    clearContent()
+    status.Text = "Historique sauvegardé (60 dernières entrées)."
+    action:FireServer("history")
+end)
 
 local function openContactsFromResponse(contacts)
     clearContent()
@@ -228,6 +233,17 @@ update.OnClientEvent:Connect(function(data)
         status.Text = "Appel connecté avec " .. tostring(data.with) .. " (simulation)."
     elseif data.type == "call_ended" then
         status.Text = "Appel terminé."
+    elseif data.type == "history" then
+        clearContent()
+        local entries = data.entries or {}
+        if #entries == 0 then status.Text = "Aucun historique pour le moment." return end
+        status.Text = "Historique récent :"
+        for _, entry in ipairs(entries) do
+            local dateText = os.date("%d/%m %H:%M", tonumber(entry.at) or os.time())
+            local line = tostring(entry.kind or "Événement") .. " • " .. tostring(entry.withName or "") .. " • " .. dateText
+            if entry.message then line ..= " : " .. tostring(entry.message) end
+            addButton(line, function() status.Text = line end, Color3.fromRGB(55, 75, 100))
+        end
     end
 end)
 
