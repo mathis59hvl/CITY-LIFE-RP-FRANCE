@@ -42,6 +42,7 @@ local function makeLeaderstats(player, cash, jobName)
 end
 
 local function savePlayer(player)
+    if player:GetAttribute("PlayerDataLoaded") ~= true then return end
     local stats = player:FindFirstChild("leaderstats")
     if not stats then return end
     local money = stats:FindFirstChild("Argent")
@@ -50,7 +51,7 @@ local function savePlayer(player)
 
     local data = { cash = money.Value, job = job.Value }
     local success, err = pcall(function()
-        store:SetAsync("player_" .. player.UserId, data)
+        store:UpdateAsync("player_" .. player.UserId, function() return data end)
     end)
     if not success then
         warn("Save failed for " .. player.Name .. ": " .. tostring(err))
@@ -59,16 +60,21 @@ end
 
 Players.PlayerAdded:Connect(function(player)
     local cash, jobName = Config.StartingCash, "Citoyen"
+    player:SetAttribute("PlayerDataLoaded", false)
     local success, data = pcall(function()
         return store:GetAsync("player_" .. player.UserId)
     end)
+    if not success then
+        warn("Load failed for " .. player.Name .. "; refusing to start with temporary data.")
+        player:Kick("Impossible de charger tes données. Réessaie dans quelques instants.")
+        return
+    end
     if success and type(data) == "table" then
         if type(data.cash) == "number" then cash = math.max(0, math.floor(data.cash)) end
         if type(data.job) == "string" and Config.Jobs[data.job] then jobName = data.job end
-    elseif not success then
-        warn("Load failed for " .. player.Name)
     end
     makeLeaderstats(player, cash, jobName)
+    player:SetAttribute("PlayerDataLoaded", true)
 
     task.spawn(function()
         while player.Parent do
