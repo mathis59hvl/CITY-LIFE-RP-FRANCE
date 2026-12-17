@@ -23,7 +23,7 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 
 ## Limites
 
-Le projet est un code source en cours de développement, pas une expérience publiée ou testée. Les SMS sont temporaires et ne sont pas sauvegardés ; contacts, SMS et appels concernent les joueurs du même serveur. Les appels ne transmettent pas de voix. Les destinations GPS sont des coordonnées de démonstration à adapter à la carte définitive. Roblox Studio nécessite un ordinateur ; il n'existe pas de version officielle Android.
+Le projet est un code source en cours de développement, pas une expérience publiée ou testée. Les SMS sont temporaires et ne sont pas sauvegardés ; les transferts de véhicules portent sur les catégories prototypes Citadine/Moto/Camion et nécessitent des tests multijoueurs ; contacts, SMS et appels concernent les joueurs du même serveur. Les appels ne transmettent pas de voix. Les destinations GPS sont des coordonnées de démonstration à adapter à la carte définitive. Roblox Studio nécessite un ordinateur ; il n'existe pas de version officielle Android.
 
 ## Feuille de route
 
@@ -33,6 +33,6 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [ ] SMS persistants et historique des appels
 - [ ] GPS routier suivant les routes réelles de la carte
 - [x] Petites annonces persistantes (voitures, logements, objets) ; publication et retrait par le vendeur
-- [ ] Achat/cession sécurisée de véhicules et logements entre joueurs
-- [ ] Véhicules avec physique réaliste et propriété persistante
+- [x] Vente de véhicules possédés entre joueurs proches, paiement automatique et transfert de propriété sauvegardé (catalogue prototype)
+- [ ] Sortie gratuite des véhicules déjà possédés, garage personnel complet et véhicules avec physique réaliste
 - [ ] PNJ, trafic, météo et optimisation mobile
