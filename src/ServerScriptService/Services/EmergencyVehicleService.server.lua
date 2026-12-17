@@ -57,21 +57,35 @@ local function createEmergencyCar(player)
     weld.Part1 = seat
     weld.Parent = body
 
-    for _, x in ipairs({-3.1, 3.1}) do
-        for _, z in ipairs({-3.8, 3.8}) do
-            local wheel = Instance.new("Part")
-            wheel.Name = "Roue"
-            wheel.Shape = Enum.PartType.Cylinder
-            wheel.Size = Vector3.new(1.2, 2, 2)
-            wheel.CFrame = body.CFrame * CFrame.new(x, -0.5, z) * CFrame.Angles(0, 0, math.rad(90))
-            wheel.Color = Color3.fromRGB(22, 22, 22)
-            wheel.Anchored = false
-            wheel.Parent = model
-            local wc = Instance.new("WeldConstraint")
-            wc.Part0 = body
-            wc.Part1 = wheel
-            wc.Parent = body
-        end
+    local driveHinges = {}
+    for _, offset in ipairs({
+        Vector3.new(-3.1, -0.5, -3.8), Vector3.new(3.1, -0.5, -3.8),
+        Vector3.new(-3.1, -0.5, 3.8), Vector3.new(3.1, -0.5, 3.8)
+    }) do
+        local wheel = Instance.new("Part")
+        wheel.Name = "Roue"
+        wheel.Shape = Enum.PartType.Cylinder
+        wheel.Size = Vector3.new(1.2, 2, 2)
+        wheel.CFrame = body.CFrame * CFrame.new(offset)
+        wheel.Color = Color3.fromRGB(22, 22, 22)
+        wheel.Material = Enum.Material.Rubber
+        wheel.Anchored = false
+        wheel.Parent = model
+        local chassisAttachment = Instance.new("Attachment")
+        chassisAttachment.Position = offset
+        chassisAttachment.Axis = Vector3.new(1, 0, 0)
+        chassisAttachment.Parent = body
+        local wheelAttachment = Instance.new("Attachment")
+        wheelAttachment.Axis = Vector3.new(1, 0, 0)
+        wheelAttachment.Parent = wheel
+        local hinge = Instance.new("HingeConstraint")
+        hinge.Attachment0 = chassisAttachment
+        hinge.Attachment1 = wheelAttachment
+        hinge.ActuatorType = Enum.ActuatorType.Motor
+        hinge.MotorMaxTorque = 36000
+        hinge.AngularVelocity = 0
+        hinge.Parent = model
+        table.insert(driveHinges, hinge)
     end
 
     local bar = Instance.new("Part")
@@ -101,6 +115,7 @@ local function createEmergencyCar(player)
     right.Parent = bar
 
     model.Parent = vehicles
+    pcall(function() body:SetNetworkOwner(player) end)
     task.spawn(function()
         while model.Parent do
             left.Brightness, right.Brightness = 3, 0
@@ -113,6 +128,15 @@ local function createEmergencyCar(player)
     end)
 
     seat:Sit(character:FindFirstChildOfClass("Humanoid"))
+    task.spawn(function()
+        while model.Parent and seat.Parent do
+            local throttle = seat.Occupant and seat.ThrottleFloat or 0
+            for _, hinge in ipairs(driveHinges) do
+                if hinge.Parent then hinge.AngularVelocity = throttle * 20 end
+            end
+            task.wait(0.08)
+        end
+    end)
     notify(player, "Véhicule de service sorti. Rampe lumineuse activée.")
 end
 
@@ -122,6 +146,10 @@ spawnEmergency.OnServerEvent:Connect(function(player)
     cooldown[player] = now
     createEmergencyCar(player)
 end)
-Players.PlayerRemoving:Connect(function(player) cooldown[player] = nil end)
+Players.PlayerRemoving:Connect(function(player)
+    cooldown[player] = nil
+    local old = vehicles:FindFirstChild("Emergency_" .. player.UserId)
+    if old then old:Destroy() end
+end)
 
 print("CITY LIFE RP FRANCE - véhicules de service chargés")
