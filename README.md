@@ -38,7 +38,7 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] SMS persistants et historique des appels
 - [x] Tracé GPS calculé selon le système de navigation Roblox ; à ajuster avec la carte finale et ses trottoirs
 - [x] Petites annonces persistantes (voitures, logements, objets) ; publication et retrait par le vendeur
-- [x] Vente de véhicules possédés entre joueurs proches, paiement automatique et transfert de propriété sauvegardé (catalogue prototype)
+- [x] Vente de véhicules possédés entre joueurs proches, avec confirmation de l'acheteur, paiement et transfert sauvegardé (catalogue prototype)
 - [x] Sortie gratuite des catégories de véhicules déjà possédées depuis le garage personnel
 - [ ] Garage avec modèles personnalisés, inventaire détaillé, direction assistée par roues pivotantes et suspension réaliste
 - [x] Missions de livraison et d'aide avec départ, destination et paiement côté serveur
