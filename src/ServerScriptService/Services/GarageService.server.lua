@@ -40,6 +40,7 @@ local function createVehicle(player, vehicleName, info, isOwnedSpawn)
 
     local model = Instance.new("Model")
     model.Name = "Garage_" .. player.UserId
+    model:SetAttribute("VehicleType", vehicleName)
     local body = Instance.new("Part")
     body.Name = "Chassis"
     body.Size = info.size
