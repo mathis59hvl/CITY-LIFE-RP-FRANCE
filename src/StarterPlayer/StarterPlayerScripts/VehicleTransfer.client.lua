@@ -6,6 +6,18 @@ local remotes = ReplicatedStorage:WaitForChild("CityLifeRemotes")
 local transfer = remotes:WaitForChild("TransferVehicle")
 local accept = remotes:WaitForChild("AcceptVehicleTransfer")
 local offer = remotes:WaitForChild("VehicleTransferOffer")
+local StarterGui = game:GetService("StarterGui")
+
+local function showNotice(message)
+    local ok = pcall(function()
+        StarterGui:SetCore("SendNotification", {
+            Title = "CITY LIFE RP - Vente",
+            Text = tostring(message),
+            Duration = 6
+        })
+    end)
+    if not ok then warn(tostring(message)) end
+end
 
 player.Chatted:Connect(function(message)
     local lower = message:lower()
@@ -21,16 +33,16 @@ player.Chatted:Connect(function(message)
         local ok, success, result = pcall(function()
             return transfer:InvokeServer(parts[1], parts[2], tonumber(parts[3]))
         end)
-        warn(ok and tostring(result) or "Erreur pendant l'envoi de l'offre.")
+        showNotice(ok and tostring(result) or "Erreur pendant l'envoi de l'offre.")
     elseif lower == "/acceptervente" then
         local ok, success, result = pcall(function() return accept:InvokeServer(true) end)
-        warn(ok and tostring(result) or "Erreur pendant l'acceptation.")
+        showNotice(ok and tostring(result) or "Erreur pendant l'acceptation.")
     elseif lower == "/refuservente" then
         local ok, success, result = pcall(function() return accept:InvokeServer(false) end)
-        warn(ok and tostring(result) or "Erreur pendant le refus.")
+        showNotice(ok and tostring(result) or "Erreur pendant le refus.")
     end
 end)
 
 offer.OnClientEvent:Connect(function(sellerName, vehicleName, price, seconds)
-    warn("OFFRE DE VÉHICULE : "..sellerName.." propose "..vehicleName.." pour "..price.." €. Tape /acceptervente ou /refuservente dans le chat sous "..seconds.." secondes.")
+    showNotice(sellerName.." propose "..vehicleName.." pour "..price.." €. Tape /acceptervente ou /refuservente dans le chat sous "..seconds.." secondes.")
 end)
