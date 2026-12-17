@@ -12,7 +12,7 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 - Agence immobilière mobile : appartement (2 500 €), maison (6 500 €), villa (15 000 €).
 - Achat de propriété persistant, intérieurs prototypes visitables, clés partageables et révocables.
 - Garage personnel : sortie gratuite des catégories de véhicules déjà possédées ; achats, véhicules de service, police RP et radars. Les véhicules restent des prototypes à roues soudées, sans physique de conduite réaliste.
-- Petite ville de départ générée.\n- Ambiance dynamique : cycle jour/nuit, alternance soleil/nuages/pluie, feux tricolores cycliques et voitures de trafic décoratives.
+- Petite ville de départ générée.\n- Ambiance dynamique : cycle jour/nuit, alternance soleil/nuages/pluie, feux tricolores cycliques et voitures de trafic décoratives.\n- Trois PNJ piétons avec déplacements simples dans le parc central.
 
 ## Installation et test
 
@@ -35,4 +35,4 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] Petites annonces persistantes (voitures, logements, objets) ; publication et retrait par le vendeur
 - [x] Vente de véhicules possédés entre joueurs proches, paiement automatique et transfert de propriété sauvegardé (catalogue prototype)
 - [x] Sortie gratuite des catégories de véhicules déjà possédées depuis le garage personnel\n- [ ] Garage avec modèles personnalisés, inventaire détaillé et véhicules à physique réaliste
-- [ ] PNJ avec comportements, trafic routier piloté par IA et optimisation mobile\n- [x] Cycle jour/nuit, météo cyclique, feux tricolores et trafic décoratif (non interactif)
+- [ ] PNJ avec interactions et emplois, trafic routier piloté par IA et optimisation mobile\n- [x] PNJ piétons avec déplacements de base dans le parc\n- [x] Cycle jour/nuit, météo cyclique, feux tricolores et trafic décoratif (non interactif)
