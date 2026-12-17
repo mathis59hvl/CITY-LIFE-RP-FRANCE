@@ -1,0 +1,133 @@
+-- GarageService.server.lua
+-- Catalogue de véhicules prototype avec paiement vérifié côté serveur.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local remotes = ReplicatedStorage:WaitForChild("CityLifeRemotes")
+local notify = remotes:WaitForChild("Notify")
+local request = remotes:FindFirstChild("GarageVehicle") or Instance.new("RemoteEvent")
+request.Name = "GarageVehicle"
+request.Parent = remotes
+
+local folder = Workspace:FindFirstChild("PlayerVehicles") or Instance.new("Folder")
+folder.Name = "PlayerVehicles"
+folder.Parent = Workspace
+
+local CATALOG = {
+    Citadine = { price = 800, size = Vector3.new(6, 1.3, 10), color = Color3.fromRGB(225, 225, 220), wheels = 4, speed = 70 },
+    Moto = { price = 500, size = Vector3.new(2.2, 1.1, 5), color = Color3.fromRGB(190, 35, 35), wheels = 2, speed = 85 },
+    Camion = { price = 1800, size = Vector3.new(8, 2.2, 17), color = Color3.fromRGB(35, 105, 75), wheels = 6, speed = 55 },
+}
+local cooldown = {}
+
+local function tell(player, message)
+    notify:FireClient(player, message)
+end
+
+local function createVehicle(player, vehicleName, info)
+    local character = player.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+    if not root then tell(player, "Impossible de sortir le véhicule : personnage introuvable.") return end
+
+    local old = folder:FindFirstChild("Garage_" .. player.UserId)
+    if old then old:Destroy() end
+
+    local model = Instance.new("Model")
+    model.Name = "Garage_" .. player.UserId
+    local body = Instance.new("Part")
+    body.Name = "Chassis"
+    body.Size = info.size
+    body.CFrame = root.CFrame * CFrame.new(0, 2.5, -18)
+    body.Color = info.color
+    body.Material = Enum.Material.SmoothPlastic
+    body.Anchored = false
+    body.Parent = model
+    model.PrimaryPart = body
+
+    local seat = Instance.new("VehicleSeat")
+    seat.Name = "Conducteur"
+    seat.Size = Vector3.new(math.min(2, info.size.X - 0.4), 0.7, 2)
+    seat.CFrame = body.CFrame * CFrame.new(0, info.size.Y / 2 + 0.65, 0)
+    seat.Anchored = false
+    seat.MaxSpeed = info.speed
+    seat.Torque = 10000
+    seat.Parent = model
+    local seatWeld = Instance.new("WeldConstraint")
+    seatWeld.Part0, seatWeld.Part1 = body, seat
+    seatWeld.Parent = body
+
+    local wheelPositions
+    if vehicleName == "Moto" then
+        wheelPositions = { Vector3.new(0, -0.25, -1.7), Vector3.new(0, -0.25, 1.7) }
+    elseif vehicleName == "Camion" then
+        wheelPositions = {
+            Vector3.new(-3.4, -0.8, -6), Vector3.new(3.4, -0.8, -6),
+            Vector3.new(-3.4, -0.8, 0), Vector3.new(3.4, -0.8, 0),
+            Vector3.new(-3.4, -0.8, 6), Vector3.new(3.4, -0.8, 6),
+        }
+    else
+        wheelPositions = {
+            Vector3.new(-2.5, -0.55, -3), Vector3.new(2.5, -0.55, -3),
+            Vector3.new(-2.5, -0.55, 3), Vector3.new(2.5, -0.55, 3),
+        }
+    end
+
+    for _, offset in ipairs(wheelPositions) do
+        local wheel = Instance.new("Part")
+        wheel.Name = "Roue"
+        wheel.Shape = Enum.PartType.Cylinder
+        wheel.Size = Vector3.new(1.2, vehicleName == "Moto" and 1.25 or 2, vehicleName == "Moto" and 1.25 or 2)
+        wheel.CFrame = body.CFrame * CFrame.new(offset) * CFrame.Angles(0, 0, math.rad(90))
+        wheel.Color = Color3.fromRGB(24, 24, 24)
+        wheel.Material = Enum.Material.Rubber
+        wheel.Anchored = false
+        wheel.Parent = model
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0, weld.Part1 = body, wheel
+        weld.Parent = body
+    end
+
+    if vehicleName == "Camion" then
+        local cargo = Instance.new("Part")
+        cargo.Name = "Caisson"
+        cargo.Size = Vector3.new(7.5, 3.8, 8)
+        cargo.CFrame = body.CFrame * CFrame.new(0, 2.8, 3.8)
+        cargo.Color = Color3.fromRGB(205, 205, 195)
+        cargo.Anchored = false
+        cargo.Parent = model
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0, weld.Part1 = body, cargo
+        weld.Parent = body
+    end
+
+    model.Parent = folder
+    seat:Sit(character:FindFirstChildOfClass("Humanoid"))
+    tell(player, vehicleName .. " sorti du garage. Coût : " .. info.price .. " €.")
+end
+
+request.OnServerEvent:Connect(function(player, vehicleName)
+    if type(vehicleName) ~= "string" or not CATALOG[vehicleName] then return end
+    local now = os.clock()
+    if cooldown[player] and now - cooldown[player] < 3 then return end
+    cooldown[player] = now
+
+    local stats = player:FindFirstChild("leaderstats")
+    local money = stats and stats:FindFirstChild("Argent")
+    if not money then return end
+    local info = CATALOG[vehicleName]
+    if money.Value < info.price then
+        tell(player, "Fonds insuffisants. Il faut " .. info.price .. " €.")
+        return
+    end
+    money.Value -= info.price
+    createVehicle(player, vehicleName, info)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    cooldown[player] = nil
+    local old = folder:FindFirstChild("Garage_" .. player.UserId)
+    if old then old:Destroy() end
+end)
+
+print("CITY LIFE RP FRANCE - garage prototype chargé")
