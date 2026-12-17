@@ -14,7 +14,7 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 - Garage personnel : sortie gratuite des catégories de véhicules déjà possédées ; achats, véhicules de service, police RP et radars. Les roues utilisent désormais des charnières motorisées et le VehicleSeat pour une première conduite physique ; direction, suspension et réglages restent à tester et améliorer.
 - Petite ville de départ générée.
 - Ambiance dynamique : cycle jour/nuit, alternance soleil/nuages/pluie, feux tricolores cycliques et voitures de trafic décoratives.
-- Trois PNJ piétons avec déplacements simples dans le parc central.
+- Trois PNJ piétons avec déplacements simples, dialogues et petites récompenses d'aide (limitées par joueur toutes les 5 minutes et par PNJ).
 
 ## Installation et test
 
@@ -38,6 +38,6 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] Vente de véhicules possédés entre joueurs proches, paiement automatique et transfert de propriété sauvegardé (catalogue prototype)
 - [x] Sortie gratuite des catégories de véhicules déjà possédées depuis le garage personnel
 - [ ] Garage avec modèles personnalisés, inventaire détaillé, direction assistée par roues pivotantes et suspension réaliste
-- [ ] PNJ avec interactions et emplois, trafic routier piloté par IA et optimisation mobile
+- [ ] PNJ avec emplois, missions scénarisées et trafic routier piloté par IA\n- [x] Interactions de dialogue avec PNJ et petites récompenses temporisées
 - [x] PNJ piétons avec déplacements de base dans le parc
 - [x] Cycle jour/nuit, météo cyclique, feux tricolores et trafic décoratif (non interactif)
