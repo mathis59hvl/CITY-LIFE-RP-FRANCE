@@ -12,7 +12,9 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 - Agence immobilière mobile : appartement (2 500 €), maison (6 500 €), villa (15 000 €).
 - Achat de propriété persistant, intérieurs prototypes visitables, clés partageables et révocables.
 - Garage personnel : sortie gratuite des catégories de véhicules déjà possédées ; achats, véhicules de service, police RP et radars. Les véhicules restent des prototypes à roues soudées, sans physique de conduite réaliste.
-- Petite ville de départ générée.\n- Ambiance dynamique : cycle jour/nuit, alternance soleil/nuages/pluie, feux tricolores cycliques et voitures de trafic décoratives.\n- Trois PNJ piétons avec déplacements simples dans le parc central.
+- Petite ville de départ générée.
+- Ambiance dynamique : cycle jour/nuit, alternance soleil/nuages/pluie, feux tricolores cycliques et voitures de trafic décoratives.
+- Trois PNJ piétons avec déplacements simples dans le parc central.
 
 ## Installation et test
 
@@ -23,7 +25,7 @@ Projet Roblox de roleplay français en monde ouvert. Base technique en cours de 
 
 ## Limites
 
-Le projet est un code source en cours de développement, pas une expérience publiée ou testée. Les SMS sont temporaires et ne sont pas sauvegardés ; les transferts de véhicules portent sur les catégories prototypes Citadine/Moto/Camion et nécessitent des tests multijoueurs ; contacts, SMS et appels concernent les joueurs du même serveur. Les appels ne transmettent pas de voix. Les destinations GPS sont des coordonnées de démonstration à adapter à la carte définitive. Roblox Studio nécessite un ordinateur ; il n'existe pas de version officielle Android.
+Le projet est un code source en cours de développement, pas une expérience publiée ou testée. Les SMS et l'historique des appels sont sauvegardés (dans la limite des 60 dernières entrées) ; les échanges en direct, contacts et appels concernent les joueurs du même serveur. Les transferts de véhicules portent sur les catégories prototypes Citadine/Moto/Camion et nécessitent des tests multijoueurs. Les appels ne transmettent pas de voix. Les destinations GPS sont des coordonnées de démonstration à adapter à la carte définitive. Roblox Studio nécessite un ordinateur ; il n'existe pas de version officielle Android.
 
 ## Feuille de route
 
@@ -34,5 +36,8 @@ Le projet est un code source en cours de développement, pas une expérience pub
 - [x] Tracé GPS calculé selon le système de navigation Roblox ; à ajuster avec la carte finale et ses trottoirs
 - [x] Petites annonces persistantes (voitures, logements, objets) ; publication et retrait par le vendeur
 - [x] Vente de véhicules possédés entre joueurs proches, paiement automatique et transfert de propriété sauvegardé (catalogue prototype)
-- [x] Sortie gratuite des catégories de véhicules déjà possédées depuis le garage personnel\n- [ ] Garage avec modèles personnalisés, inventaire détaillé et véhicules à physique réaliste
-- [ ] PNJ avec interactions et emplois, trafic routier piloté par IA et optimisation mobile\n- [x] PNJ piétons avec déplacements de base dans le parc\n- [x] Cycle jour/nuit, météo cyclique, feux tricolores et trafic décoratif (non interactif)
+- [x] Sortie gratuite des catégories de véhicules déjà possédées depuis le garage personnel
+- [ ] Garage avec modèles personnalisés, inventaire détaillé et véhicules à physique réaliste
+- [ ] PNJ avec interactions et emplois, trafic routier piloté par IA et optimisation mobile
+- [x] PNJ piétons avec déplacements de base dans le parc
+- [x] Cycle jour/nuit, météo cyclique, feux tricolores et trafic décoratif (non interactif)
